@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
 <title>قیمت لحظه‌ای طلا، ارز و رمزارز</title>
+
 <meta name="description" content="قیمت لحظه‌ای دلار، تتر، یورو، لیر، دینار عراق، طلا، سکه و رمزارزها به‌صورت زنده و رایگان">
 <meta name="theme-color" content="#0f172a">
 
@@ -170,8 +172,11 @@ font-size:12px;
 
 </div>
 
+<!-- فایل config رو اینجا لود می‌کنیم -->
+<script src="config.js"></script>
+
 <script>
-const API_KEY = "BC5accFYDlIs3VGNvfWkcI7APSNiRdXw";
+const API_KEY = APP_CONFIG.api_key;
 let dataGlobal = null;
 let currentTab = "all";
 
@@ -272,159 +277,5 @@ fetchData();
 setInterval(fetchData,300000);
 </script>
 
-</body>
-</html>            border: none;
-            border-radius: 25px;
-            font-weight: bold;
-            font-size: 15px;
-            cursor: pointer;
-            font-family: inherit;
-        }
-        .footer {
-            text-align: center;
-            margin-top: 25px;
-            opacity: 0.6;
-            font-size: 12px;
-            line-height: 1.8;
-        }
-        .footer a {
-            color: #ffd700;
-            text-decoration: none;
-        }
-        .loading { text-align: center; opacity: 0.7; padding: 20px; }
-        .error { 
-            text-align: center; 
-            background: rgba(244,67,54,0.2); 
-            color: #e57373;
-            padding: 15px; 
-            border-radius: 10px; 
-            margin: 10px 0;
-        }
-
-        /* مخفی کردن محتوای SEO در پایین صفحه */
-        .seo-content {
-            margin-top: 30px;
-            padding: 20px;
-            background: rgba(255,255,255,0.04);
-            border-radius: 12px;
-            font-size: 13px;
-            line-height: 2;
-            opacity: 0.85;
-        }
-        .seo-content h2 {
-            font-size: 16px;
-            margin-bottom: 10px;
-            color: #ffd700;
-        }
-        .seo-content h3 {
-            font-size: 14px;
-            margin-top: 12px;
-            margin-bottom: 6px;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>💰 قیمت لحظه‌ای طلا و ارز</h1>
-        <div class="subtitle">طلا، سکه، دلار، یورو و پوند - همیشه به‌روز</div>
-        
-        <div class="date" id="date">در حال بارگذاری...</div>
-        
-        <div id="content">
-            <div class="loading">⏳ در حال دریافت قیمت‌های واقعی...</div>
-        </div>
-        
-        <button class="update-btn" onclick="loadPrices()">🔄 بروزرسانی قیمت‌ها</button>
-
-        <!-- محتوای SEO (گوگل این رو می‌خونه) -->
-        <div class="seo-content">
-            <h2>📊 درباره این سایت</h2>
-            <p>این سایت قیمت لحظه‌ای طلا، سکه، دلار، یورو و پوند را به‌صورت زنده از منبع معتبر نمایش می‌دهد. قیمت‌ها هر ۵ دقیقه به‌صورت خودکار به‌روزرسانی می‌شوند.</p>
-            
-            <h3>🥇 طلا و سکه</h3>
-            <p>قیمت طلای ۱۸ عیار، سکه امامی و سکه بهار آزادی به‌صورت لحظه‌ای نمایش داده می‌شود. قیمت طلا و سکه مهم‌ترین شاخص بازار ایران است.</p>
-            
-            <h3>💵 نرخ ارز</h3>
-            <p>قیمت دلار آمریکا، یورو و پوند انگلیس به تومان ایران. نرخ ارز از بازار آزاد ایران استخراج می‌شود.</p>
-            
-            <h3>🔄 به‌روزرسانی خودکار</h3>
-            <p>قیمت‌ها هر ۵ دقیقه به‌صورت خودکار از API دریافت می‌شوند. همچنین می‌توانید با دکمه بروزرسانی، قیمت‌ها را به‌صورت دستی به‌روز کنید.</p>
-        </div>
-
-        <div class="footer">
-            ساخته شده با 🌙 توسط <a href="https://t.me/LearnDotfar">@LearnDotfar</a><br>
-            داده‌ها از <a href="https://brsapi.ir" target="_blank">BrsApi.ir</a>
-        </div>
-    </div>
-
-    <script>
-        const API_KEY = 'BC5accFYDlIs3VGNvfWkcI7APSNiRdXw';
-        
-        const wantedSymbols = {
-            'IR_GOLD_18K': '🥇 طلای ۱۸ عیار',
-            'IR_COIN_EMAMI': '🪙 سکه امامی',
-            'IR_COIN_BAHAR': '🪙 سکه بهار آزادی',
-            'USD': '💵 دلار آمریکا',
-            'EUR': '💶 یورو',
-            'GBP': '💷 پوند'
-        };
-        
-        function toPersian(num) {
-            return num.toString().replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
-        }
-        
-        function updateDate() {
-            const now = new Date();
-            document.getElementById('date').innerText = 
-                now.toLocaleDateString('fa-IR') + ' | ' + now.toLocaleTimeString('fa-IR');
-        }
-        updateDate();
-        setInterval(updateDate, 1000);
-        
-        async function loadPrices() {
-            const content = document.getElementById('content');
-            content.innerHTML = '<div class="loading">⏳ در حال دریافت قیمت‌های واقعی...</div>';
-            
-            try {
-                const url = 'https://Api.BrsApi.ir/Market/Gold_Currency.php?key=' + API_KEY;
-                const response = await fetch(url);
-                const data = await response.json();
-                
-                if (data.status === 'error' || data.successful === false) {
-                    content.innerHTML = '<div class="error">❌ ' + (data.message_error || 'کلید API نامعتبر است') + '</div>';
-                    return;
-                }
-                
-                let html = '';
-                const allItems = [...(data.gold || []), ...(data.currency || [])];
-                
-                allItems.forEach(item => {
-                    if (wantedSymbols[item.symbol]) {
-                        const arrow = item.change_percent > 0 ? '↑' : item.change_percent < 0 ? '↓' : '→';
-                        const cls = item.change_percent > 0 ? 'up' : item.change_percent < 0 ? 'down' : 'neutral';
-                        const priceText = toPersian(Math.round(item.price).toLocaleString('en-US')) + ' تومان';
-                        
-                        html += `
-                            <div class="card">
-                                <div class="left">
-                                    <div class="label">${wantedSymbols[item.symbol]}</div>
-                                    <div class="value">${priceText}</div>
-                                </div>
-                                <div class="change ${cls}">${arrow} ${toPersian(Math.abs(item.change_percent).toFixed(2))}٪</div>
-                            </div>
-                        `;
-                    }
-                });
-                
-                content.innerHTML = html || '<div class="error">داده‌ای یافت نشد</div>';
-                
-            } catch (err) {
-                content.innerHTML = '<div class="error">❌ خطا در دریافت قیمت‌ها<br><small>' + err.message + '</small></div>';
-            }
-        }
-        
-        loadPrices();
-        setInterval(loadPrices, 5 * 60 * 1000);
-    </script>
 </body>
 </html>
