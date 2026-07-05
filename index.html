@@ -1,110 +1,280 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="قیمت لحظه‌ای طلا، سکه، دلار، یورو و پوند - به‌روزترین نرخ ارز و طلا از منبع معتبر BrsApi">
-    <meta name="keywords" content="قیمت لحظه‌ای طلا, قیمت دلار, قیمت سکه, نرخ ارز, قیمت یورو, قیمت پوند, قیمت طلا امروز, قیمت سکه امامی, قیمت سکه بهار آزادی">
-    <meta name="author" content="مهسا دادفر - LearnDotfar">
-    <meta name="robots" content="index, follow">
-    <meta name="google-site-verification" content="S4rtvgEhvchhy4cqmXeGKlKaE5pxm7xMasi07mqUjNA" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
+<title>قیمت لحظه‌ای طلا، ارز و رمزارز</title>
 
-    <!-- Open Graph برای تلگرام و شبکه‌های اجتماعی -->
-    <meta property="og:title" content="💰 قیمت لحظه‌ای طلا، سکه و ارز">
-    <meta property="og:description" content="قیمت لحظه‌ای طلا، سکه، دلار، یورو و پوند - همیشه به‌روز">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://mahy01.github.io/price-site/">
-    <meta property="og:locale" content="fa_IR">
+<meta name="description" content="قیمت لحظه‌ای دلار، تتر، یورو، لیر، دینار عراق، طلا، سکه و رمزارزها به‌صورت زنده و رایگان">
+<meta name="theme-color" content="#0f172a">
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="قیمت لحظه‌ای طلا و ارز">
-    <meta name="twitter:description" content="قیمت لحظه‌ای طلا، سکه، دلار، یورو و پوند">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:tahoma}
 
-    <title>قیمت لحظه‌ای طلا، سکه، دلار، یورو و پوند | نرخ ارز امروز</title>
+body{
+background:linear-gradient(135deg,#0f172a,#111827,#1e293b);
+color:#fff;
+min-height:100vh;
+padding:16px;
+}
 
-    <!-- Structured Data (برای گوگل) -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "قیمت لحظه‌ای طلا و ارز",
-        "description": "نمایش لحظه‌ای قیمت طلا، سکه، دلار، یورو و پوند",
-        "url": "https://mahy01.github.io/price-site/",
-        "applicationCategory": "FinanceApplication",
-        "operatingSystem": "Any",
-        "inLanguage": "fa-IR",
-        "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "IRR"
-        }
-    }
-    </script>
+.container{max-width:1100px;margin:auto}
 
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Vazirmatn', Tahoma, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-            color: white;
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .container { max-width: 500px; margin: 0 auto; }
-        h1 { 
-            text-align: center; 
-            margin-bottom: 5px; 
-            font-size: 26px;
-        }
-        .subtitle {
-            text-align: center;
-            font-size: 13px;
-            opacity: 0.7;
-            margin-bottom: 15px;
-        }
-        .date {
-            text-align: center;
-            opacity: 0.85;
-            margin-bottom: 20px;
-            font-size: 14px;
-            padding: 10px;
-            background: rgba(255,255,255,0.05);
-            border-radius: 10px;
-        }
-        .card {
-            background: rgba(255,255,255,0.08);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            padding: 16px 18px;
-            margin-bottom: 10px;
-            border: 1px solid rgba(255,255,255,0.15);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .left { display: flex; flex-direction: column; }
-        .label { font-size: 13px; opacity: 0.8; }
-        .value { font-size: 20px; font-weight: bold; margin-top: 4px; }
-        .change {
-            font-size: 13px;
-            padding: 5px 10px;
-            border-radius: 8px;
-            font-weight: bold;
-            white-space: nowrap;
-        }
-        .up { background: rgba(76,175,80,0.25); color: #81c784; }
-        .down { background: rgba(244,67,54,0.25); color: #e57373; }
-        .neutral { background: rgba(255,255,255,0.1); color: #aaa; }
-        .update-btn {
-            display: block;
-            margin: 20px auto;
-            padding: 12px 35px;
-            background: linear-gradient(135deg, #ffd700, #ffa500);
-            color: #1a1a2e;
-            border: none;
+header{
+text-align:center;
+padding:20px;
+margin-bottom:10px;
+}
+
+h1{font-size:22px;margin-bottom:8px}
+
+.sub{opacity:.7;font-size:13px}
+
+.topbar{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin:15px 0;
+}
+
+input{
+flex:1;
+padding:12px;
+border-radius:10px;
+border:none;
+outline:none;
+}
+
+.tabs{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin:10px 0;
+}
+
+.tab{
+padding:8px 12px;
+background:rgba(255,255,255,.08);
+border-radius:10px;
+cursor:pointer;
+font-size:13px;
+}
+
+.tab.active{
+background:#facc15;
+color:#000;
+font-weight:bold;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:12px;
+margin-top:15px;
+}
+
+.card{
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.1);
+padding:12px;
+border-radius:14px;
+backdrop-filter:blur(10px);
+transition:.2s;
+}
+
+.card:hover{transform:scale(1.02)}
+
+.title{font-size:13px;opacity:.8}
+
+.price{font-size:18px;margin-top:6px;font-weight:bold}
+
+.change{
+margin-top:6px;
+font-size:12px;
+opacity:.8
+}
+
+.up{color:#4ade80}
+.down{color:#f87171}
+
+.featured{
+border:1px solid rgba(250,204,21,.4);
+box-shadow:0 0 20px rgba(250,204,21,.08);
+}
+
+.calc{
+margin-top:20px;
+padding:15px;
+background:rgba(255,255,255,.05);
+border-radius:15px;
+}
+
+.calc input, .calc select{
+margin-top:10px;
+width:100%;
+padding:10px;
+border-radius:10px;
+border:none;
+}
+
+.result{
+margin-top:10px;
+font-weight:bold;
+color:#facc15;
+}
+
+footer{
+text-align:center;
+margin-top:30px;
+opacity:.6;
+font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<h1>💰 قیمت لحظه‌ای ارز، طلا و رمزارز</h1>
+<div class="sub" id="lastUpdate">در حال دریافت اطلاعات...</div>
+</header>
+
+<div class="topbar">
+<input id="search" placeholder="جستجو ارز، طلا، رمزارز...">
+</div>
+
+<div class="tabs">
+<div class="tab active" onclick="setTab('all')">همه</div>
+<div class="tab" onclick="setTab('currency')">ارز</div>
+<div class="tab" onclick="setTab('gold')">طلا و سکه</div>
+<div class="tab" onclick="setTab('crypto')">رمزارز</div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<!-- ماشین حساب -->
+<div class="calc">
+<h3>🧮 ماشین حساب تبدیل</h3>
+
+<select id="from"></select>
+<input id="amount" type="number" placeholder="مقدار">
+
+<div class="result" id="result">---</div>
+</div>
+
+<footer>
+ساخته شده با ❤️ | LearnDotfar
+</footer>
+
+</div>
+
+<script>
+const API_KEY = "BC5accFYDlIs3VGNvfWkcI7APSNiRdXw";
+let dataGlobal = null;
+let currentTab = "all";
+
+const featured = ["USD","USDT_IRT","EUR","IR_GOLD_18K"];
+
+function fetchData(){
+fetch("https://Api.BrsApi.ir/Market/Gold_Currency.php?key="+API_KEY)
+.then(r=>r.json())
+.then(data=>{
+dataGlobal = data;
+render(data);
+setupCalc(data);
+document.getElementById("lastUpdate").innerText =
+"آخرین بروزرسانی: " + data.gold?.[0]?.date + " | " + data.gold?.[0]?.time;
+});
+}
+
+function render(data){
+let items = [];
+
+if(currentTab==="all"){
+items = [
+...(data.currency||[]),
+...(data.gold||[]),
+...(data.cryptocurrency||[])
+];
+}
+if(currentTab==="currency") items = data.currency;
+if(currentTab==="gold") items = data.gold;
+if(currentTab==="crypto") items = data.cryptocurrency;
+
+const search = document.getElementById("search").value;
+
+const html = items
+.filter(i=>i.name.includes(search) || i.symbol.includes(search))
+.map(i=>{
+
+const isUp = i.change_percent>0;
+const cls = isUp?"up":"down";
+
+const price = i.unit==="دلار"
+? Number(i.price).toLocaleString()
+: Number(i.price).toLocaleString()+" تومان";
+
+const isFeatured = featured.includes(i.symbol);
+
+return `
+<div class="card ${isFeatured?"featured":""}">
+<div class="title">${i.name}</div>
+<div class="price">${price}</div>
+<div class="change ${cls}">
+${isUp?"▲":"▼"} ${i.change_percent}%
+</div>
+</div>
+`;
+}).join("");
+
+document.getElementById("grid").innerHTML = html;
+}
+
+function setTab(t){
+currentTab=t;
+document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+event.target.classList.add("active");
+render(dataGlobal);
+}
+
+document.getElementById("search").addEventListener("input",()=>render(dataGlobal));
+
+function setupCalc(data){
+const select = document.getElementById("from");
+let options = [];
+
+(data.currency||[]).forEach(i=>{
+options.push(i);
+});
+
+select.innerHTML = options.map(o=>
+`<option value="${o.price}">${o.name}</option>`
+).join("");
+
+document.getElementById("amount").addEventListener("input",calc);
+select.addEventListener("change",calc);
+}
+
+function calc(){
+const price = document.getElementById("from").value;
+const amount = document.getElementById("amount").value;
+
+if(!amount) return;
+
+const result = Number(price)*Number(amount);
+document.getElementById("result").innerText =
+result.toLocaleString()+" تومان";
+}
+
+fetchData();
+setInterval(fetchData,300000);
+</script>
+
+</body>
+</html>            border: none;
             border-radius: 25px;
             font-weight: bold;
             font-size: 15px;
