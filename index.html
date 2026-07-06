@@ -125,6 +125,10 @@ font-weight:bold;
 color:#facc15;
 }
 
+<div class="sub" id="sourceInfo" style="font-size: 11px; margin-top: 5px; opacity: 0.5; text-align: center;">
+منبع: tgju.org
+</div>
+  
 footer{
 text-align:center;
 margin-top:30px;
@@ -189,11 +193,24 @@ fetch("https://Api.BrsApi.ir/Market/Gold_Currency.php?key="+API_KEY)
 dataGlobal = data;
 render(data);
 setupCalc(data);
+
 const now = new Date();
 const dateStr = now.toLocaleDateString('fa-IR');
 const timeStr = now.toLocaleTimeString('fa-IR', {hour: '2-digit', minute: '2-digit'});
 document.getElementById("lastUpdate").innerText =
 "⏱️ آخرین دریافت: " + dateStr + " | " + timeStr + " (هر ۵ دقیقه آپدیت می‌شود)";
+
+if(document.getElementById("sourceInfo")){
+document.getElementById("sourceInfo").innerHTML = 
+'منبع: <a href="https://tgju.org" target="_blank" style="color:#facc15">tgju.org</a>';
+}
+})
+.catch(err=>{
+console.error("خطا:", err);
+document.getElementById("lastUpdate").innerText =
+"❌ خطا در دریافت - دوباره تلاش می‌شود";
+});
+}
 
 function render(data){
 let items = [];
