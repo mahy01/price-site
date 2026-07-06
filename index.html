@@ -189,10 +189,11 @@ fetch("https://Api.BrsApi.ir/Market/Gold_Currency.php?key="+API_KEY)
 dataGlobal = data;
 render(data);
 setupCalc(data);
+const now = new Date();
+const dateStr = now.toLocaleDateString('fa-IR');
+const timeStr = now.toLocaleTimeString('fa-IR', {hour: '2-digit', minute: '2-digit'});
 document.getElementById("lastUpdate").innerText =
-"آخرین بروزرسانی: " + data.gold?.[0]?.date + " | " + data.gold?.[0]?.time;
-});
-}
+"⏱️ آخرین دریافت: " + dateStr + " | " + timeStr + " (هر ۵ دقیقه آپدیت می‌شود)";
 
 function render(data){
 let items = [];
