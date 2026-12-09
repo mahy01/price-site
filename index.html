@@ -168,7 +168,7 @@ async function fetchSymbol(symbol, meta) {
       name: meta.name,
       cat: meta.cat,
       unit: meta.unit || "تومان",
-      price: json.price,
+      price: json.price / 10, // تبدیل ریال به تومان
       change_percent: changePercent,
       time: json.time
     };
